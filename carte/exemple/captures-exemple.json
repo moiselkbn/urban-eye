@@ -1,0 +1,103 @@
+{
+    "data": [
+        {
+            "id": 9,
+            "titre": "Trois yeux sur un compteur",
+            "lieu": "Rue Haute",
+            "date": "28/11/2026",
+            "categorie": "stickers",
+            "image": "exemple/photos/capture-sticker.png",
+            "lat": 50.8391,
+            "lng": 4.3481,
+            "auteur": "exemple"
+        },
+        {
+            "id": 8,
+            "titre": "Pharmacie, néon vert",
+            "lieu": "Chaussée d'Ixelles",
+            "date": "27/11/2026",
+            "categorie": "enseignes",
+            "image": "exemple/photos/capture-enseigne.png",
+            "lat": 50.8329,
+            "lng": 4.3671,
+            "auteur": "exemple"
+        },
+        {
+            "id": 7,
+            "titre": "Le mur du canal",
+            "lieu": "Quai des Péniches",
+            "date": "26/11/2026",
+            "categorie": "graff",
+            "image": "exemple/photos/capture-graff.png",
+            "lat": 50.8622,
+            "lng": 4.3486,
+            "auteur": "exemple"
+        },
+        {
+            "id": 6,
+            "titre": "Un canapé sur un abribus",
+            "lieu": "Place Flagey",
+            "date": "25/11/2026",
+            "categorie": "wtf",
+            "image": "exemple/photos/capture-wtf.png",
+            "lat": 50.8275,
+            "lng": 4.3722,
+            "auteur": "exemple"
+        },
+        {
+            "id": 5,
+            "titre": "Lettres d'or, boulangerie",
+            "lieu": "Rue Antoine Dansaert",
+            "date": "24/11/2026",
+            "categorie": "enseignes",
+            "image": "exemple/photos/capture-enseigne.png",
+            "lat": 50.8497,
+            "lng": 4.3463,
+            "auteur": "exemple"
+        },
+        {
+            "id": 4,
+            "titre": "Pochoir sous le pont",
+            "lieu": "Gare du Midi",
+            "date": "22/11/2026",
+            "categorie": "graff",
+            "image": "exemple/photos/capture-graff.png",
+            "lat": 50.8357,
+            "lng": 4.3363,
+            "auteur": "exemple"
+        },
+        {
+            "id": 3,
+            "titre": "Autocollant de groupe punk",
+            "lieu": "Parvis de Saint-Gilles",
+            "date": "20/11/2026",
+            "categorie": "stickers",
+            "image": "exemple/photos/capture-sticker.png",
+            "lat": 50.8296,
+            "lng": 4.3459,
+            "auteur": "exemple"
+        },
+        {
+            "id": 2,
+            "titre": "Une chaise accrochée au feu rouge",
+            "lieu": "Place du Jeu de Balle",
+            "date": "18/11/2026",
+            "categorie": "wtf",
+            "image": "exemple/photos/capture-wtf.png",
+            "lat": 50.8376,
+            "lng": 4.3449,
+            "auteur": "exemple"
+        },
+        {
+            "id": 1,
+            "titre": "Tag au fond d'une cour",
+            "lieu": "Lieu non précisé",
+            "date": "16/11/2026",
+            "categorie": "graff",
+            "image": "exemple/photos/capture-graff.png",
+            "lat": null,
+            "lng": null,
+            "auteur": "exemple"
+        }
+    ]
+}

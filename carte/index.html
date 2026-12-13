@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Urban Eye : la carte des captures</title>
+    <!-- La feuille de style de Leaflet, version épinglée et vérifiée (integrity) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="carte.css">
+</head>
+<body>
+    <header class="entete">
+        <h1 class="entete__titre">Urban Eye</h1>
+        <p class="entete__sous-titre">Mes captures, sur la carte de Bruxelles</p>
+    </header>
+
+    <main>
+        <p id="message" class="message" role="status"></p>
+        <div id="carte" class="carte"></div>
+    </main>
+
+    <!-- Le script de Leaflet, avant carte.js qui s'en sert -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="carte.js"></script>
+</body>
+</html>
