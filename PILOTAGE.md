@@ -123,3 +123,4 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 
 - L'assistant avait proposé ses couleurs et des contours noirs. Je n'en voulais pas : j'ai donné mes couleurs et demandé des boutons sans cadre.
 - L'assistant avait mis le contour en duo sur tous les boutons. Je l'ai fait retirer : il est réservé aux catégories.
+- J'avais demandé une catégorie Illustrations. Je l'ai fait retirer : je garde uniquement Graff.

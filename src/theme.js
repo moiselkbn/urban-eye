@@ -33,7 +33,6 @@ export const boutons = {
   enseignes: { texte: palette.pink, contour: palette.blue },
   wtf: { texte: palette.fluo, contour: palette.red },
   graff: { texte: palette.pink, contour: palette.brown },
-  illustrations: { texte: palette.sapin, contour: palette.fluo },
   drapeaux: { texte: palette.lightBlue, contour: palette.sapin },
 };
 
@@ -41,7 +40,7 @@ export const boutons = {
 export const contourTexte = 6;
 
 // ==========================================
-// LES CATÉGORIES
+// LES CINQ CATÉGORIES
 // couleur : le fond de la pastille ; encre : son texte ;
 // forme : 'rond' ou 'carre'
 // ==========================================
@@ -50,7 +49,6 @@ export const categories = {
   enseignes: { label: 'Enseignes', couleur: '#2F6BFF', encre: '#FFFFFF', forme: 'carre' },
   graff: { label: 'Graff', couleur: '#FF4FA3', encre: '#111216', forme: 'rond' },
   wtf: { label: 'WTF', couleur: '#B8FF3C', encre: '#111216', forme: 'carre' },
-  illustrations: { label: 'Illustrations', couleur: palette.sapin, encre: palette.ivory, forme: 'carre' },
   // Ma cinquième catégorie : violet, texte blanc (contraste 6,9:1)
   drapeaux: { label: 'Drapeaux', couleur: '#6B2FD9', encre: '#FFFFFF', forme: 'rond' },
 };
