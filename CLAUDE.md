@@ -32,6 +32,7 @@ Supabase (choix de Moïse, 13/12/2026), voie « Supabase » des séances NT 16, 
 - Liste des captures : `https://dmgtlulagnmbfyvigouy.supabase.co/rest/v1/captures?select=*` (en-tête `apikey` : la clé publiable)
 - Une capture : la même adresse avec `&id=eq.<id>`
 - Ajouter une capture : `POST` sur la même adresse, avec l'en-tête `x-cle` (règle : `supabase/cle-ecriture.sql`)
+- La photo d'une capture envoyée va dans le bucket `photos`, avec la même clé (règle : `supabase/envoi.sql`)
 - Carte web : à compléter
 
 ## Contrat de données

@@ -19,7 +19,7 @@ Lien :
 
 ## Preuves (facultatif : une vidéo d'une minute au plus, si le build ne permet pas de le voir)
 Photo et position :
-Envoi d'une capture : pas encore réalisé
+Envoi d'une capture : fonctionne depuis mon iPhone avec Expo Go (14/12/2026), pas de vidéo
 
 ## Bonus réalisés
 - Aucun

@@ -120,7 +120,7 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Appliquer ma direction artistique à partir de ma palette et de mon logo.
 - Donner aux pastilles des cartes et de la fiche le même duo de couleurs que les filtres.
 - Ajouter le choix de la couleur de la photo au formulaire.
-- Écrire l'envoi réel d'une capture (photo dans le stockage Supabase, ligne dans la table). Pas encore testé sur mon téléphone.
+- Écrire l'envoi réel d'une capture (photo dans le stockage Supabase, ligne dans la table). Testé sur mon iPhone : la capture est arrivée dans la base, avec sa photo et sa position.
 
 ### Ce que j'ai corrigé ou refusé, et pourquoi
 
