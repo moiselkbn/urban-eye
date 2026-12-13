@@ -88,3 +88,13 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Ma base contient 10 captures, dont 1 `drapeaux` (« Image d'une télé »). Son image s'ouvre.
 - La position GPS de ma photo a été retirée avant de l'envoyer.
 - Il manque une deuxième capture `drapeaux`.
+
+## Dimanche 13 décembre 2026 - Ma deuxième capture drapeaux
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- Ma base contient 11 captures, dont 2 `drapeaux`. Les images que j'ai ajoutées s'ouvrent toutes.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- L'image « Stickers antifasciste » ne s'affichait pas : elle manquait dans le bucket. Je l'ai ajoutée.
