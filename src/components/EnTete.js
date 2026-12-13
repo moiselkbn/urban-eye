@@ -16,8 +16,9 @@ const styles = StyleSheet.create({
     paddingVertical: espace.l,
   },
   logo: {
-    width: 200,
-    height: 130,
+    // 32 px de haut ; la largeur garde les proportions du logo (924 x 600)
+    height: 32,
+    width: 32 * (924 / 600),
     resizeMode: 'contain',
   },
   compte: {
