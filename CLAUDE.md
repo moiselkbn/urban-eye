@@ -55,7 +55,7 @@ La position est facultative : un refus donne `lat` et `lng` à `null`.
 
 | Contrainte | Règle |
 |---|---|
-| Champ en plus : `couleur` | `rouge`, `bleu`, `jaune`, `noir`, `autre`. En base, servi par l'API, affiché sur la fiche, saisi à l'envoi, refusé par le serveur hors liste |
+| Champ en plus : `couleur` | La couleur de la photo, choisie par la personne à chaque nouvelle capture. `rouge`, `bleu`, `jaune`, `noir`, `autre`. En base, servi par l'API, affiché sur la fiche, saisi à l'envoi, refusé par le serveur hors liste |
 | Tri de la liste | Plus anciennes d'abord (le kit trie à l'inverse, à corriger) |
 | Cinquième catégorie : `drapeaux` | Couleur dans `theme.js`, filtre dans la grille, au moins 2 captures en base, acceptée par le serveur |
 
@@ -108,6 +108,7 @@ Valeurs sans accent, en minuscules. `capture.couleur` est le champ personnel, à
 
 ## Façon de travailler avec l'assistant
 
+- Un commit à chaque étape qui a du sens, puis un push sur `main`, sans attendre qu'on le demande.
 - Les choix d'architecture reviennent à Moïse, surtout quand le cours les demande : l'assistant présente les options, puis attend sa réponse et ses raisons.
 - Le cours passe en priorité, sans exception : avant chaque étape, relire la séance ou le kit concerné et suivre sa méthode. Signaler tout écart et le faire valider.
 - Développer étape par étape, jamais en gros bloc : une petite étape, une explication, un test par Moïse, puis son accord avant la suivante.
