@@ -5,6 +5,9 @@ import { lirePosition } from '../src/position';
 import { boutons, categories, couleurs, espace, polices, rayon, tailles } from '../src/theme';
 import TexteContour from '../src/components/TexteContour';
 
+// Mon champ personnel : la couleur de la photo. Ce sont les valeurs que la base accepte.
+const couleursPhoto = ['rouge', 'bleu', 'jaune', 'noir', 'autre'];
+
 // L'écran « Nouvelle capture » : son adresse est /nouvelle.
 // Aujourd'hui : la photo et la position. Rien ne part vers le serveur.
 export default function NouvelleCapture() {
@@ -29,10 +32,12 @@ export default function NouvelleCapture() {
   // Le formulaire : chaque champ a son état, et le champ affiche cet état
   const [titre, setTitre] = useState('');
   const [categorie, setCategorie] = useState(null);
+  const [couleur, setCouleur] = useState(null);
   const [lieu, setLieu] = useState('');
 
-  // Peut-on envoyer ? Un titre, une catégorie, et la position n'est plus en recherche
-  const complet = titre.trim() !== '' && categorie !== null && etatPosition !== 'recherche';
+  // Peut-on envoyer ? Un titre, une catégorie, une couleur, et la position n'est plus en recherche
+  const complet = titre.trim() !== '' && categorie !== null && couleur !== null
+    && etatPosition !== 'recherche';
 
   // Relever la position, par position.js
   const relever = async () => {
@@ -61,7 +66,7 @@ export default function NouvelleCapture() {
 
   // Pour l'instant, on affiche dans le terminal ce qui partira : rien n'est envoyé
   const envoyer = () => {
-    console.log('À envoyer :', { titre, categorie, lieu, position });
+    console.log('À envoyer :', { titre, categorie, couleur, lieu, position });
   };
 
   // Effacer la photo et la position, et revenir à l'appareil photo.
@@ -199,6 +204,25 @@ export default function NouvelleCapture() {
           })}
         </View>
 
+        <Text style={styles.etiquette}>Couleur de la photo</Text>
+        <View style={styles.categories}>
+          {couleursPhoto.map(nom => {
+            const choisie = nom === couleur;
+            return (
+              <Pressable
+                key={nom}
+                onPress={() => setCouleur(nom)}
+                accessibilityRole="button"
+                accessibilityLabel={nom}
+                accessibilityState={{ selected: choisie }}
+              >
+                <Text style={styles.texteBouton}>{nom}</Text>
+                <View style={[styles.trait, choisie && styles.traitChoisi]} />
+              </Pressable>
+            );
+          })}
+        </View>
+
         <Text style={styles.etiquette}>Lieu (facultatif)</Text>
         <TextInput
           value={lieu}
@@ -317,7 +341,7 @@ const styles = StyleSheet.create({
   categories: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: espace.s,
+    gap: espace.m,
     marginBottom: espace.s,
   },
   trait: {
