@@ -23,6 +23,7 @@ export const couleurs = {
   surface: '#FFFFFF',       // le fond d'une carte
   texte: palette.brown,     // le texte principal
   texteDoux: palette.brown, // le texte secondaire : le lieu, la date
+  noir: '#000000',          // les mots du choix de couleur
   accent: palette.sapin,    // les détails : la roue de chargement, les liens
 };
 

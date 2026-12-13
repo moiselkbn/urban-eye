@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import { useRouter } from 'expo-router';
+import { envoyerCapture } from '../src/api';
 import { lirePosition } from '../src/position';
 import { boutons, categories, couleurs, espace, polices, rayon, tailles } from '../src/theme';
 import TexteContour from '../src/components/TexteContour';
@@ -9,7 +11,7 @@ import TexteContour from '../src/components/TexteContour';
 const couleursPhoto = ['rouge', 'bleu', 'jaune', 'noir', 'autre'];
 
 // L'écran « Nouvelle capture » : son adresse est /nouvelle.
-// Aujourd'hui : la photo et la position. Rien ne part vers le serveur.
+// La photo, la position, le formulaire, puis l'envoi au serveur.
 export default function NouvelleCapture() {
   // L'autorisation de l'appareil photo : null tant que le téléphone n'a pas répondu
   const [permission, demander] = useCameraPermissions();
@@ -35,6 +37,11 @@ export default function NouvelleCapture() {
   const [couleur, setCouleur] = useState(null);
   const [lieu, setLieu] = useState('');
 
+  // Où en est l'envoi : 'attente', 'envoi' ou 'erreur', avec son message
+  const [etatEnvoi, setEtatEnvoi] = useState('attente');
+  const [message, setMessage] = useState('');
+  const router = useRouter();
+
   // Peut-on envoyer ? Un titre, une catégorie, une couleur, et la position n'est plus en recherche
   const complet = titre.trim() !== '' && categorie !== null && couleur !== null
     && etatPosition !== 'recherche';
@@ -59,14 +66,26 @@ export default function NouvelleCapture() {
 
   // Prendre la photo, puis relever la position pendant que l'aperçu s'affiche
   const prendre = async () => {
-    const resultat = await appareil.current.takePictureAsync({ quality: 0.6 });
-    setPhoto({ uri: resultat.uri });
+    const resultat = await appareil.current.takePictureAsync({ quality: 0.5, base64: true });
+    // base64 : la photo en texte, pour l'envoi
+    setPhoto({ uri: resultat.uri, base64: resultat.base64 });
     relever();
   };
 
-  // Pour l'instant, on affiche dans le terminal ce qui partira : rien n'est envoyé
-  const envoyer = () => {
-    console.log('À envoyer :', { titre, categorie, couleur, lieu, position });
+  // Envoyer la capture, par api.js. Réussi : retour à la grille.
+  // Raté : un message, et le formulaire reste rempli pour réessayer.
+  const envoyer = async () => {
+    setEtatEnvoi('envoi');
+    try {
+      await envoyerCapture({
+        titre: titre.trim(), categorie, couleur, lieu: lieu.trim(), photo, position,
+      });
+      router.back();
+    } catch (erreur) {
+      console.log('Envoi :', erreur.message);
+      setMessage(erreur.message);
+      setEtatEnvoi('erreur');
+    }
   };
 
   // Effacer la photo et la position, et revenir à l'appareil photo.
@@ -216,7 +235,7 @@ export default function NouvelleCapture() {
                 accessibilityLabel={nom}
                 accessibilityState={{ selected: choisie }}
               >
-                <Text style={styles.texteBouton}>{nom}</Text>
+                <Text style={[styles.texteBouton, styles.motCouleur]}>{nom}</Text>
                 <View style={[styles.trait, choisie && styles.traitChoisi]} />
               </Pressable>
             );
@@ -235,17 +254,24 @@ export default function NouvelleCapture() {
         />
       </View>
 
+      {etatEnvoi === 'erreur' && (
+        <Text style={styles.message}>La capture n'est pas partie : {message}.</Text>
+      )}
+
+      {/* Désactivé pendant l'envoi : deux touchers ne font pas deux captures */}
       <Pressable
         onPress={envoyer}
-        disabled={!complet}
-        style={[styles.bouton, !complet && styles.inactif]}
+        disabled={!complet || etatEnvoi === 'envoi'}
+        style={[styles.bouton, (!complet || etatEnvoi === 'envoi') && styles.inactif]}
         accessibilityRole="button"
         accessibilityLabel="Envoyer"
       >
-        <Text style={styles.texteBouton}>Envoyer</Text>
+        {etatEnvoi === 'envoi'
+          ? <ActivityIndicator color={couleurs.accent} />
+          : <Text style={styles.texteBouton}>Envoyer</Text>}
       </Pressable>
 
-      <Pressable onPress={reprendre} style={styles.bouton} accessibilityRole="button" accessibilityLabel="Reprendre la photo">
+      <Pressable onPress={reprendre} disabled={etatEnvoi === 'envoi'} style={styles.bouton} accessibilityRole="button" accessibilityLabel="Reprendre la photo">
         <Text style={styles.texteBouton}>Reprendre la photo</Text>
       </Pressable>
     </ScrollView>
@@ -285,6 +311,9 @@ const styles = StyleSheet.create({
     color: couleurs.accent,
     fontFamily: polices.bouton,
     fontSize: tailles.bouton,
+  },
+  motCouleur: {
+    color: couleurs.noir,
   },
   appareil: {
     flex: 1,
