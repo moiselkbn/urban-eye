@@ -1,0 +1,30 @@
+# Journal de pilotage - Urban Eye
+
+Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phrases toutes faites.
+
+## Dimanche 13 décembre 2026 - Mise en place du projet
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- Le projet Expo existe (SDK 58), à partir du kit de la séance 19 : grille, fiche, écran Nouvelle capture (photo et position).
+- Le code est sur GitHub. `.env` et `cle.txt` sont ignorés par Git.
+- Pas encore de serveur : l'application ne peut pas charger de captures.
+- Sur mon iPhone, Expo Go affiche « Impossible de charger les captures » et « Réessayer », comme attendu sans serveur.
+- Erreur rencontrée avant : « Could not connect to development server ». Le serveur Expo s'était arrêté, il a été relancé. Safari sur l'iPhone atteignait ensuite le Mac, et au nouvel essai Expo Go a chargé l'application.
+
+### Ce que j'ai demandé à l'assistant
+
+- Lire les consignes du cours et en tirer les règles du projet (`CLAUDE.md`).
+- Développer étape par étape.
+- Créer le dépôt public et y envoyer le code.
+- Faire ignorer `cle.txt` par Git.
+- Expliquer l'erreur d'Expo Go.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- L'assistant avançait en gros bloc (tout le kit importé d'un coup). J'ai demandé des petites étapes.
+- `PILOTAGE.md` manquait alors que la consigne le demande. Je l'ai fait remarquer.
+
+### Ce que je ne sais pas encore expliquer
+
+- (à remplir par moi)

@@ -108,6 +108,8 @@ Valeurs sans accent, en minuscules. `capture.couleur` est le champ personnel, à
 
 ## Façon de travailler avec l'assistant
 
+- Le cours passe en priorité, sans exception : avant chaque étape, relire la séance ou le kit concerné et suivre sa méthode. Signaler tout écart et le faire valider.
+- Développer étape par étape, jamais en gros bloc : une petite étape, une explication, un test par Moïse, puis son accord avant la suivante.
 - Moïse doit pouvoir expliquer et modifier chaque ligne remise. Code simple, au niveau du cours, commenté en français. Partir des kits du cours.
 - Après chaque étape : dire ce qui a changé, pourquoi, et comment le vérifier.
 - `PILOTAGE.md` : une entrée datée par séance de travail, avec le but, ce qui a été essayé, ce qui a été corrigé ou refusé. Uniquement des faits réels. L'assistant n'invente ni entrée passée, ni compréhension, ni correction.
