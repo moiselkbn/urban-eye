@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { lirePosition } from '../src/position';
-import { boutons, couleurs, espace, polices, rayon, tailles } from '../src/theme';
+import { boutons, categories, couleurs, espace, polices, rayon, tailles } from '../src/theme';
 import TexteContour from '../src/components/TexteContour';
 
 // L'écran « Nouvelle capture » : son adresse est /nouvelle.
@@ -25,6 +25,14 @@ export default function NouvelleCapture() {
 
   // Où en est la position : 'attente', 'recherche', 'ok', 'refusee' ou 'erreur'
   const [etatPosition, setEtatPosition] = useState('attente');
+
+  // Le formulaire : chaque champ a son état, et le champ affiche cet état
+  const [titre, setTitre] = useState('');
+  const [categorie, setCategorie] = useState(null);
+  const [lieu, setLieu] = useState('');
+
+  // Peut-on envoyer ? Un titre, une catégorie, et la position n'est plus en recherche
+  const complet = titre.trim() !== '' && categorie !== null && etatPosition !== 'recherche';
 
   // Relever la position, par position.js
   const relever = async () => {
@@ -51,7 +59,13 @@ export default function NouvelleCapture() {
     relever();
   };
 
-  // Tout effacer et revenir à l'appareil photo
+  // Pour l'instant, on affiche dans le terminal ce qui partira : rien n'est envoyé
+  const envoyer = () => {
+    console.log('À envoyer :', { titre, categorie, lieu, position });
+  };
+
+  // Effacer la photo et la position, et revenir à l'appareil photo.
+  // Le formulaire, lui, reste rempli.
   const reprendre = () => {
     setPhoto(null);
     setPosition(null);
@@ -111,9 +125,14 @@ export default function NouvelleCapture() {
     );
   }
 
-  // 4. La photo est prise : l'aperçu et la position
+  // 4. La photo est prise : l'aperçu, la position et le formulaire
   return (
-    <ScrollView style={styles.ecran} contentContainerStyle={styles.contenu}>
+    <ScrollView
+      style={styles.ecran}
+      contentContainerStyle={styles.contenu}
+      keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
+    >
       <Image source={photo} style={styles.apercu} />
 
       <View style={styles.position}>
@@ -146,8 +165,64 @@ export default function NouvelleCapture() {
         )}
       </View>
 
-      <Pressable onPress={reprendre} style={styles.bouton} accessibilityRole="button" accessibilityLabel="Reprendre">
-        <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Reprendre</TexteContour>
+      <View style={styles.formulaire}>
+        <Text style={styles.etiquette}>Titre</Text>
+        <TextInput
+          value={titre}
+          onChangeText={setTitre}
+          placeholder="Ce que vous avez repéré"
+          placeholderTextColor={couleurs.texteDoux}
+          maxLength={200}
+          accessibilityLabel="Titre"
+          style={styles.champ}
+        />
+
+        <Text style={styles.etiquette}>Catégorie</Text>
+        <View style={styles.categories}>
+          {Object.keys(categories).map(cle => {
+            const choisie = cle === categorie;
+            return (
+              <Pressable
+                key={cle}
+                onPress={() => setCategorie(cle)}
+                accessibilityRole="button"
+                accessibilityLabel={categories[cle].label}
+                accessibilityState={{ selected: choisie }}
+              >
+                <TexteContour couleur={boutons[cle].texte} contour={boutons[cle].contour}>
+                  {categories[cle].label}
+                </TexteContour>
+                {/* Le trait montre la catégorie choisie : jamais la couleur seule */}
+                <View style={[styles.trait, choisie && styles.traitChoisi]} />
+              </Pressable>
+            );
+          })}
+        </View>
+
+        <Text style={styles.etiquette}>Lieu (facultatif)</Text>
+        <TextInput
+          value={lieu}
+          onChangeText={setLieu}
+          placeholder="Rue Haute, Bruxelles"
+          placeholderTextColor={couleurs.texteDoux}
+          maxLength={200}
+          accessibilityLabel="Lieu, facultatif"
+          style={styles.champ}
+        />
+      </View>
+
+      <Pressable
+        onPress={envoyer}
+        disabled={!complet}
+        style={[styles.bouton, !complet && styles.inactif]}
+        accessibilityRole="button"
+        accessibilityLabel="Envoyer"
+      >
+        <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Envoyer</TexteContour>
+      </Pressable>
+
+      <Pressable onPress={reprendre} style={styles.bouton} accessibilityRole="button" accessibilityLabel="Reprendre la photo">
+        <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Reprendre la photo</TexteContour>
       </Pressable>
     </ScrollView>
   );
@@ -216,6 +291,35 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: espace.s,
+  },
+  formulaire: {
+    gap: espace.s,
+  },
+  etiquette: {
+    color: couleurs.texte,
+    fontFamily: polices.texteGras,
+    fontSize: tailles.texte,
+  },
+  champ: {
+    marginBottom: espace.s,
+    padding: espace.m,
+    borderRadius: rayon,
+    backgroundColor: couleurs.surface,
+    color: couleurs.texte,
+    fontFamily: polices.texte,
+    fontSize: tailles.texte,
+  },
+  categories: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: espace.s,
+    marginBottom: espace.s,
+  },
+  trait: {
+    height: 4,
+  },
+  traitChoisi: {
+    backgroundColor: couleurs.texte,
   },
   coordonnees: {
     color: couleurs.texte,
