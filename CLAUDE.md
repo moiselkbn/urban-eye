@@ -27,7 +27,7 @@ Autres dossiers : `serveur/` (copie du backend PHP), `carte/` (carte web), `src/
 
 ## Backend
 
-PHP et MySQL (à confirmer), sur l'espace techniques-graphiques.be.
+Supabase (choix de Moïse, 13/12/2026), voie « Supabase » des séances NT 16, 17 et 19. Là où ce fichier parle de `api.php`, de `serveur/` PHP ou de requêtes préparées, l'équivalent est la table Supabase, le dossier `supabase/` et les règles d'accès (RLS). La clé secrète (`service_role`) n'entre ni dans l'application ni dans le dépôt.
 
 - Liste des captures : à compléter
 - Une capture : à compléter (`api.php?id=<id>`)
@@ -108,6 +108,7 @@ Valeurs sans accent, en minuscules. `capture.couleur` est le champ personnel, à
 
 ## Façon de travailler avec l'assistant
 
+- Les choix d'architecture reviennent à Moïse, surtout quand le cours les demande : l'assistant présente les options, puis attend sa réponse et ses raisons.
 - Le cours passe en priorité, sans exception : avant chaque étape, relire la séance ou le kit concerné et suivre sa méthode. Signaler tout écart et le faire valider.
 - Développer étape par étape, jamais en gros bloc : une petite étape, une explication, un test par Moïse, puis son accord avant la suivante.
 - Moïse doit pouvoir expliquer et modifier chaque ligne remise. Code simple, au niveau du cours, commenté en français. Partir des kits du cours.

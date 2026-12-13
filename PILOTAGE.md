@@ -24,7 +24,16 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 
 - L'assistant avançait en gros bloc (tout le kit importé d'un coup). J'ai demandé des petites étapes.
 - `PILOTAGE.md` manquait alors que la consigne le demande. Je l'ai fait remarquer.
+- L'assistant avait pré-rempli « PHP et MySQL » comme backend. J'ai rappelé que les choix d'architecture me reviennent.
 
 ### Ce que je ne sais pas encore expliquer
 
 - (à remplir par moi)
+
+## Dimanche 13 décembre 2026 - Jalon 5 : mon backend
+
+### Le backend que j'ai choisi, et pourquoi
+
+- Choix : Supabase
+- Pourquoi : je n'avais pas accès à mon espace techniques-graphiques.be, et c'est une occasion d'apprendre de nouvelles choses.
+- Ce qui m'inquiète pour la suite (l'envoi des photos, au jalon 6) : (à écrire par moi)
