@@ -3,7 +3,7 @@ import { couleurs, espace, polices, tailles } from '../theme';
 import Pastille from './Pastille';
 
 // La fiche d'une capture : la grande photo, puis sa catégorie, son titre,
-// son lieu, sa date et son auteur. Elle défile si l'écran est petit.
+// son lieu, sa date, sa couleur et son auteur. Elle défile si l'écran est petit.
 const Fiche = ({ capture }) => {
   return (
     <ScrollView style={styles.ecran} contentContainerStyle={styles.contenu}>
@@ -15,6 +15,8 @@ const Fiche = ({ capture }) => {
         <Text style={styles.titre}>{capture.titre}</Text>
         <Text style={styles.infos}>{capture.lieu}</Text>
         <Text style={styles.infos}>{capture.date}</Text>
+        {/* Mon champ personnel : la couleur de la photo, écrite en toutes lettres */}
+        <Text style={styles.infos}>Couleur : {capture.couleur}</Text>
         <Text style={styles.infos}>Par {capture.auteur}</Text>
       </View>
     </ScrollView>

@@ -46,3 +46,19 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 ### Ce que j'ai corrigé ou refusé, et pourquoi
 
 - Mon `.env` reprenait les noms de variables proposés par Supabase : ils ont été renommés comme ceux du projet, sinon l'application ne les lisait pas.
+
+## Dimanche 13 décembre 2026 - Ma fiche personnelle
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- La catégorie « Drapeaux » a son filtre et sa pastille violette. Vu sur mon iPhone.
+- L'écran d'une capture affiche sa couleur.
+
+### Ce que j'ai demandé à l'assistant
+
+- Ajouter ma catégorie et mon champ `couleur`.
+- Faire un commit à chaque étape qui a du sens.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- J'ai fait préciser ce que sont `drapeaux` et `couleur`. Pour moi, `couleur` est la couleur de la photo, à saisir à chaque nouvelle image.
