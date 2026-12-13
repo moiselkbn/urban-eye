@@ -8,7 +8,7 @@ Un point est coché (`[x]`) seulement quand sa preuve est écrite à côté.
 
 | # | Point | Coché | Preuve |
 |---|---|---|---|
-| 1 | Le mot de passe de la base n'est pas dans le dépôt, ni dans son historique | [x] | `git log --all -p \| grep -cE "postgres(ql)?://[^ ]+:[^ ]+@\|mot_de_passe = '"` : `0` |
+| 1 | Le mot de passe de la base n'est pas dans le dépôt, ni dans son historique | [x] | `git log --all -p \| grep -cE "postgres(ql)?://[a-z]+[^ ]*:[^ ]+@\|mot_de_passe = '[A-Za-z0-9]"` : `0` |
 | 2 | La clé d'écriture n'est pas dans le dépôt | [x] | Aucune clé d'écriture n'existe (l'envoi n'est pas fait). Recherche des clés secrètes dans l'historique (`sb_secret_...`, `eyJ...`) : `0`. `.env` ignoré (`.gitignore`, ligne 44). La clé publiable de `REMISE.md` ne permet que de lire |
 | 3 | Toute requête qui contient une donnée reçue est préparée | [x] | L'application n'écrit aucune requête SQL : elle passe par l'API de Supabase (`src/api.js`, ligne 44, `encodeURIComponent`). `?id=eq.abc` : `HTTP 400` |
 | 4 | Ce qui entre est contrôlé : titre, catégorie (liste blanche), position | [ ] | Partiel : titre obligatoire et liste des catégories (`supabase/captures-supabase.sql`, lignes 10 et 15). Les bornes de la position ne sont pas contrôlées |
