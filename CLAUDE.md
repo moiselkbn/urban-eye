@@ -29,8 +29,8 @@ Autres dossiers : `serveur/` (copie du backend PHP), `carte/` (carte web), `src/
 
 Supabase (choix de Moïse, 13/12/2026), voie « Supabase » des séances NT 16, 17 et 19. Là où ce fichier parle de `api.php`, de `serveur/` PHP ou de requêtes préparées, l'équivalent est la table Supabase, le dossier `supabase/` et les règles d'accès (RLS). La clé secrète (`service_role`) n'entre ni dans l'application ni dans le dépôt.
 
-- Liste des captures : à compléter
-- Une capture : à compléter (`api.php?id=<id>`)
+- Liste des captures : `https://dmgtlulagnmbfyvigouy.supabase.co/rest/v1/captures?select=*` (en-tête `apikey` : la clé publiable)
+- Une capture : la même adresse avec `&id=eq.<id>`
 - Carte web : à compléter
 
 ## Contrat de données
