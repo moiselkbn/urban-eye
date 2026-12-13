@@ -46,5 +46,8 @@ yarn-error.*
 # les identifiants du serveur
 serveur/api/identifiants.php
 
+# la clé d'écriture remise au professeur par Teams
+cle.txt
+
 # les kits du cours, gardés en local
 legacy/
