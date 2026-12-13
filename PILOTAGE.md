@@ -37,3 +37,12 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Choix : Supabase
 - Pourquoi : je n'avais pas accès à mon espace techniques-graphiques.be, et c'est une occasion d'apprendre de nouvelles choses.
 - Ce qui m'inquiète pour la suite (l'envoi des photos, au jalon 6) : (à écrire par moi)
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- Ma table `captures` existe dans Supabase, avec ma colonne `couleur` et la catégorie `drapeaux` acceptée.
+- L'application lit cette table, les captures les plus anciennes d'abord. Vérifié sur mon iPhone : je vois les 4 captures.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- Mon `.env` reprenait les noms de variables proposés par Supabase : ils ont été renommés comme ceux du projet, sinon l'application ne les lisait pas.
