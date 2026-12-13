@@ -8,6 +8,7 @@ Adresse de la liste des captures : https://dmgtlulagnmbfyvigouy.supabase.co/rest
 Adresse d'une capture : https://dmgtlulagnmbfyvigouy.supabase.co/rest/v1/captures?select=*&id=eq.3&apikey=sb_publishable_eK_E-zbZCQ7yWmdsNQFOTw_X0LLvyDU
 
 Un identifiant qui n'existe pas renvoie une liste vide (voie Supabase de la séance NT 16).
+Ajout d'une capture : `POST` sur `/rest/v1/captures` avec l'en-tête `x-cle` (clé remise sur Teams).
 
 ## Carte web
 Adresse : pas encore réalisée

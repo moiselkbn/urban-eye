@@ -98,3 +98,13 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 ### Ce que j'ai corrigé ou refusé, et pourquoi
 
 - L'image « Stickers antifasciste » ne s'affichait pas : elle manquait dans le bucket. Je l'ai ajoutée.
+
+## Dimanche 13 décembre 2026 - La clé d'écriture
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- Ma base n'accepte un ajout de capture qu'avec ma clé d'écriture. La règle est en place, l'ajout n'a pas encore été testé.
+
+### Ce que j'ai demandé à l'assistant
+
+- Expliquer la clé d'écriture, puis la mettre en place.
