@@ -13,12 +13,16 @@ const EnTete = ({ nombre }) => {
 
 const styles = StyleSheet.create({
   entete: {
+    // Le logo à gauche, le compteur à droite, sur la même ligne
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingVertical: espace.l,
   },
   logo: {
-    // 32 px de haut ; la largeur garde les proportions du logo (924 x 600)
-    height: 32,
-    width: 32 * (924 / 600),
+    // 42 px de haut ; la largeur garde les proportions du logo (924 x 600)
+    height: 42,
+    width: 42 * (924 / 600),
     resizeMode: 'contain',
   },
   compte: {
