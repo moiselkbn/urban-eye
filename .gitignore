@@ -51,3 +51,7 @@ cle.txt
 
 # les kits du cours, gardés en local
 legacy/
+
+# mes images à envoyer dans Supabase : elles ne vont pas dans le dépôt
+image *.png
+mes-photos/
