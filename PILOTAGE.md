@@ -63,3 +63,20 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 
 - J'ai fait préciser ce que sont `drapeaux` et `couleur`. Pour moi, `couleur` est la couleur de la photo, à saisir à chaque nouvelle image.
 - J'ai demandé pourquoi une seule couleur par capture. Après l'explication, j'ai choisi de garder une seule couleur.
+
+## Dimanche 13 décembre 2026 - Mes captures et la remise
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- Ma base contient 9 captures. Les images des 5 nouvelles sont dans le bucket public `photos` de Supabase.
+- Les deux liens du backend dans `REMISE.md` répondent.
+- Il n'y a pas encore de capture `drapeaux`.
+
+### Ce que j'ai demandé à l'assistant
+
+- Convertir mes images et préparer leur ajout dans la base.
+- Préparer `REMISE.md`.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- J'ai demandé si publier la clé Supabase était risqué. J'ai vérifié dans la base que la seule règle est la lecture (`SELECT`), puis j'ai ajouté moi-même la clé publiable dans `REMISE.md`.
