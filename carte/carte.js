@@ -1,8 +1,10 @@
 // Urban Eye : la carte web de vos captures.
 // Leaflet affiche les tuiles d'OpenStreetMap, puis un repère par capture de votre backend.
 
-// Pour l'instant, les captures d'exemple du kit. À l'exercice 3 : votre backend.
-const SOURCE = 'exemple/captures-exemple.json';
+// 1. L'adresse de la liste de mes captures (Supabase), et la clé PUBLIABLE.
+// Elle est faite pour être publique : les règles de la base (RLS) protègent la table.
+const API = 'https://dmgtlulagnmbfyvigouy.supabase.co/rest/v1/captures?select=*';
+const CLE_PUBLIABLE = 'sb_publishable_eK_E-zbZCQ7yWmdsNQFOTw_X0LLvyDU';
 
 // Le nom affiché de chaque catégorie, comme dans src/theme.js
 const libelles = {
@@ -13,21 +15,23 @@ const libelles = {
     drapeaux: 'Drapeaux',
 };
 
-// 1. La carte, dans <div id="carte">, centrée sur Bruxelles : [latitude, longitude], zoom 13
+// 2. La carte, dans <div id="carte">, centrée sur Bruxelles : [latitude, longitude], zoom 13
 const carte = L.map('carte').setView([50.8467, 4.3525], 13);
 
-// 2. Le fond : les tuiles d'OpenStreetMap. L'attribution est obligatoire (licence ODbL)
+// 3. Le fond : les tuiles d'OpenStreetMap. L'attribution est obligatoire (licence ODbL)
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">les contributeurs d\'OpenStreetMap</a>',
 }).addTo(carte);
+
+const message = document.getElementById('message');
 
 // Un texte reçu ne va jamais tel quel dans du HTML : < > & " ' deviennent du texte, jamais du code
 const echapper = (texte) => String(texte).replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[c]));
 
-// 3. Le contenu de la bulle : la vignette, le titre, la catégorie, le lieu et la date.
+// 4. Le contenu de la bulle : la vignette, le titre, la catégorie, le lieu et la date.
 // L'image a alt="" : le titre, juste en dessous, dit déjà ce qu'elle montre.
 // width et height réservent sa place : la bulle s'ouvre à la bonne taille, avant que l'image arrive.
 const bulle = (capture) => `
@@ -40,21 +44,46 @@ const bulle = (capture) => `
         </figcaption>
     </figure>`;
 
-// 4. Lire les captures, puis placer un repère pour chacune
+// La base donne la date en « 2026-11-04 », la carte l'affiche « 04/11/2026 » (comme src/api.js)
+const traduire = (capture) => ({
+    ...capture,
+    date: capture.prise_le.split('-').reverse().join('/'),
+});
+
+// 5. Lire les captures, puis placer un repère pour chacune
 const afficher = async () => {
-    const reponse = await fetch(SOURCE);
-    const { data } = await reponse.json();
+    message.textContent = 'Chargement des captures...';
+    try {
+        const reponse = await fetch(API, { headers: { apikey: CLE_PUBLIABLE } });
+        if (!reponse.ok) {
+            throw new Error(`le serveur a répondu ${reponse.status}`);
+        }
+        // Supabase répond la liste elle-même, sans « data »
+        const data = (await reponse.json()).map(traduire);
 
-    // Sans position (refus sur le téléphone), lat vaut null : pas de place sur la carte.
-    // Leaflet lirait null comme 0 : le repère tomberait dans l'océan, au large de l'Afrique.
-    const placees = data.filter((capture) => capture.lat !== null && capture.lng !== null);
+        // Sans position (refus sur le téléphone), lat vaut null : pas de place sur la carte.
+        // Leaflet lirait null comme 0 : le repère tomberait dans l'océan, au large de l'Afrique.
+        const placees = data.filter((capture) => capture.lat !== null && capture.lng !== null);
 
-    // title : le nom du repère, lu au survol et par un lecteur d'écran
-    placees.forEach((capture) => {
-        L.marker([capture.lat, capture.lng], { title: capture.titre })
-            .bindPopup(bulle(capture))
-            .addTo(carte);
-    });
+        if (placees.length === 0) {
+            message.textContent = 'Aucune capture n\'a de position.';
+            return;
+        }
+
+        // title : le nom du repère, lu au survol et par un lecteur d'écran
+        const reperes = placees.map((capture) =>
+            L.marker([capture.lat, capture.lng], { title: capture.titre })
+                .bindPopup(bulle(capture)));
+
+        // Un groupe : on l'ajoute à la carte, puis la carte se cadre pour les montrer tous
+        const groupe = L.featureGroup(reperes).addTo(carte);
+        carte.fitBounds(groupe.getBounds(), { padding: [40, 40] });
+
+        const sans = data.length - placees.length;
+        message.textContent = sans === 0 ? '' : `${sans} capture(s) sans position, absente(s) de la carte.`;
+    } catch (erreur) {
+        message.textContent = `Les captures n'ont pas pu être chargées : ${erreur.message}.`;
+    }
 };
 
 afficher();

@@ -120,7 +120,7 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Appliquer ma direction artistique à partir de ma palette et de mon logo.
 - Donner aux pastilles des cartes et de la fiche le même duo de couleurs que les filtres.
 - Ajouter le choix de la couleur de la photo au formulaire.
-- Commencer la carte web à partir du kit du cours (NT 19, exercice 1 : la carte de Bruxelles ; exercice 2 : un repère par capture d'exemple).
+- Commencer la carte web à partir du kit du cours (NT 19, exercice 1 : la carte de Bruxelles ; exercice 2 : un repère par capture d'exemple ; exercice 3 : mes captures lues sur Supabase).
 - Écrire l'envoi réel d'une capture (photo dans le stockage Supabase, ligne dans la table). Testé sur mon iPhone : la capture est arrivée dans la base, avec sa photo et sa position.
 
 ### Ce que j'ai corrigé ou refusé, et pourquoi
