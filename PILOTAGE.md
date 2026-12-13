@@ -80,3 +80,11 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 ### Ce que j'ai corrigé ou refusé, et pourquoi
 
 - J'ai demandé si publier la clé Supabase était risqué. J'ai vérifié dans la base que la seule règle est la lecture (`SELECT`), puis j'ai ajouté moi-même la clé publiable dans `REMISE.md`.
+
+## Dimanche 13 décembre 2026 - Ma première capture drapeaux
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- Ma base contient 10 captures, dont 1 `drapeaux` (« Image d'une télé »). Son image s'ouvre.
+- La position GPS de ma photo a été retirée avant de l'envoyer.
+- Il manque une deuxième capture `drapeaux`.
