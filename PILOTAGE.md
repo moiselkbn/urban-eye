@@ -108,3 +108,17 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 ### Ce que j'ai demandé à l'assistant
 
 - Expliquer la clé d'écriture, puis la mettre en place.
+
+## Lundi 14 décembre 2026 - Ma direction artistique (après l'heure de remise)
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- Mes couleurs exportées de Figma sont dans `theme.js`, mon logo remplace le titre, et les boutons sont des textes en Arial Rounded MT Bold avec un contour de 6 px. Vérifié dans la version web, pas encore sur mon iPhone.
+
+### Ce que j'ai demandé à l'assistant
+
+- Appliquer ma direction artistique à partir de ma palette et de mon logo.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- L'assistant avait proposé ses couleurs et des contours noirs. Je n'en voulais pas : j'ai donné mes couleurs et demandé des boutons sans cadre.

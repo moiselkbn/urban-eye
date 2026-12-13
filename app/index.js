@@ -4,10 +4,11 @@ import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { lireCaptures } from '../src/api';
-import { couleurs, espace, polices, tailles } from '../src/theme';
+import { boutons, couleurs, espace, polices, tailles } from '../src/theme';
 import Carte from '../src/components/Carte';
 import EnTete from '../src/components/EnTete';
 import Filtres from '../src/components/Filtres';
+import TexteContour from '../src/components/TexteContour';
 
 export default function Grille() {
   // La catégorie choisie dans la barre des filtres : 'tout' au départ
@@ -57,8 +58,8 @@ export default function Grille() {
     return (
       <View style={styles.centre}>
         <Text style={styles.message}>Impossible de charger les captures.</Text>
-        <Pressable onPress={charger} style={styles.bouton}>
-          <Text style={styles.texteBouton}>Réessayer</Text>
+        <Pressable onPress={charger} accessibilityRole="button" accessibilityLabel="Réessayer">
+          <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Réessayer</TexteContour>
         </Pressable>
       </View>
     );
@@ -88,7 +89,7 @@ export default function Grille() {
         {/* Le bouton « + » : il flotte au-dessus de la grille et mène à /nouvelle */}
         <Link href="/nouvelle" asChild>
           <Pressable style={styles.plus} accessibilityLabel="Nouvelle capture">
-            <Text style={styles.textePlus}>+</Text>
+            <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour} taille={tailles.grand * 1.5}>+</TexteContour>
           </Pressable>
         </Link>
         <StatusBar style="dark" />
@@ -124,32 +125,9 @@ const styles = StyleSheet.create({
     fontSize: tailles.texte,
     textAlign: 'center',
   },
-  bouton: {
-    paddingVertical: espace.s,
-    paddingHorizontal: espace.m,
-    borderRadius: 999,
-    backgroundColor: couleurs.accent,
-  },
-  texteBouton: {
-    color: couleurs.surface,
-    fontFamily: polices.texteGras,
-    fontSize: tailles.texte,
-  },
   plus: {
     position: 'absolute',
     right: espace.l,
     bottom: espace.l,
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: couleurs.accent,
-  },
-  textePlus: {
-    color: couleurs.surface,
-    fontFamily: polices.texteGras,
-    fontSize: tailles.grand,
-    lineHeight: tailles.grand + 4,
   },
 });

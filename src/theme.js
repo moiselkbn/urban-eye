@@ -5,13 +5,39 @@
 // ==========================================
 // LES COULEURS
 // ==========================================
-export const couleurs = {
-  fond: '#F4F1EA',      // le fond de l'écran
-  surface: '#FFFFFF',   // le fond d'une carte
-  texte: '#111216',     // le texte principal
-  texteDoux: '#6B6B6B', // le texte secondaire : le lieu, la date
-  accent: '#FF4F1F',    // la couleur de la marque : le filtre choisi, les détails
+// Ma palette, exportée de Figma
+export const palette = {
+  brown: '#423534',
+  sapin: '#39573D',
+  fluo: '#B9FC00',
+  blue: '#229EE5',
+  lightBlue: '#B6D4ED',
+  red: '#F83531',
+  pink: '#FFADDB',
+  beige: '#F9E9C5',
+  ivory: '#F8F1EB',
 };
+
+export const couleurs = {
+  fond: palette.ivory,      // le fond de l'écran
+  surface: '#FFFFFF',       // le fond d'une carte
+  texte: palette.brown,     // le texte principal
+  texteDoux: palette.brown, // le texte secondaire : le lieu, la date
+  accent: palette.sapin,    // les détails : la roue de chargement, les liens
+};
+
+// Les boutons : un texte et son contour, sans fond
+export const boutons = {
+  tout: { texte: palette.blue, contour: palette.fluo },
+  stickers: { texte: palette.red, contour: palette.pink },
+  enseignes: { texte: palette.pink, contour: palette.blue },
+  wtf: { texte: palette.fluo, contour: palette.red },
+  graff: { texte: palette.pink, contour: palette.brown },
+  drapeaux: { texte: palette.lightBlue, contour: palette.sapin },
+};
+
+// L'épaisseur du contour du texte des boutons
+export const contourTexte = 6;
 
 // ==========================================
 // LES CINQ CATÉGORIES
@@ -36,16 +62,18 @@ export const polices = {
   titre: undefined,
   texte: undefined,
   texteGras: undefined,
+  bouton: 'Arial Rounded MT Bold', // fournie par l'iPhone
 };
 
 // ==========================================
 // LES TAILLES, LES ESPACEMENTS, LES ARRONDIS
 // ==========================================
 export const tailles = {
-  petit: 12,
-  texte: 15,
-  titre: 18,
-  grand: 32,
+  petit: 15,
+  texte: 18,
+  titre: 22,
+  bouton: 26,
+  grand: 38,
 };
 
 export const espace = {

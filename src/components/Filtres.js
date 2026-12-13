@@ -1,5 +1,6 @@
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
-import { categories, couleurs, espace, polices, tailles } from '../theme';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { boutons, categories, contourTexte, couleurs, espace } from '../theme';
+import TexteContour from './TexteContour';
 
 // La barre des filtres : « Tout », puis une étiquette par catégorie.
 // actif : la clé choisie ('tout', 'stickers'...) ; onChoisir : la fonction à appeler.
@@ -9,15 +10,20 @@ const Filtres = ({ actif, onChoisir }) => {
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.barre}>
       {cles.map(cle => {
         const choisi = cle === actif;
+        const nom = cle === 'tout' ? 'Tout' : categories[cle].label;
         return (
           <Pressable
             key={cle}
             onPress={() => onChoisir(cle)}
-            style={[styles.filtre, choisi && styles.filtreChoisi]}
+            accessibilityRole="button"
+            accessibilityLabel={nom}
+            accessibilityState={{ selected: choisi }}
           >
-            <Text style={[styles.texte, choisi && styles.texteChoisi]}>
-              {cle === 'tout' ? 'Tout' : categories[cle].label}
-            </Text>
+            <TexteContour couleur={boutons[cle].texte} contour={boutons[cle].contour}>
+              {nom}
+            </TexteContour>
+            {/* Le trait montre le filtre choisi : jamais la couleur seule */}
+            <View style={[styles.trait, choisi && styles.traitChoisi]} />
           </Pressable>
         );
       })}
@@ -30,24 +36,12 @@ const styles = StyleSheet.create({
     gap: espace.s,
     paddingBottom: espace.m,
   },
-  filtre: {
-    paddingVertical: espace.s,
-    paddingHorizontal: espace.m,
-    borderWidth: 1,
-    borderColor: couleurs.texte,
-    borderRadius: 999,
+  trait: {
+    height: 4,
+    marginHorizontal: contourTexte,
   },
-  filtreChoisi: {
-    backgroundColor: couleurs.accent,
-    borderColor: couleurs.accent,
-  },
-  texte: {
-    color: couleurs.texte,
-    fontFamily: polices.texteGras,
-    fontSize: tailles.petit,
-  },
-  texteChoisi: {
-    color: couleurs.surface,
+  traitChoisi: {
+    backgroundColor: couleurs.texte,
   },
 });
 
