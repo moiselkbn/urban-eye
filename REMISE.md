@@ -4,8 +4,8 @@ Prénom : Moïse
 
 ## Backend
 Choisi : Supabase
-Adresse de la liste des captures : https://dmgtlulagnmbfyvigouy.supabase.co/rest/v1/captures?select=*&order=prise_le.asc,id.asc&apikey=CLE-PUBLIABLE-A-AJOUTER
-Adresse d'une capture : https://dmgtlulagnmbfyvigouy.supabase.co/rest/v1/captures?select=*&id=eq.3&apikey=CLE-PUBLIABLE-A-AJOUTER
+Adresse de la liste des captures : https://dmgtlulagnmbfyvigouy.supabase.co/rest/v1/captures?select=*&order=prise_le.asc,id.asc&apikey=sb_publishable_eK_E-zbZCQ7yWmdsNQFOTw_X0LLvyDU
+Adresse d'une capture : https://dmgtlulagnmbfyvigouy.supabase.co/rest/v1/captures?select=*&id=eq.3&apikey=sb_publishable_eK_E-zbZCQ7yWmdsNQFOTw_X0LLvyDU
 
 Un identifiant qui n'existe pas renvoie une liste vide (voie Supabase de la séance NT 16).
 
