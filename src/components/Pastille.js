@@ -1,38 +1,28 @@
-import { StyleSheet, Text } from 'react-native';
-import { categories, espace, polices, tailles } from '../theme';
+import { StyleSheet, View } from 'react-native';
+import { boutons, categories, contourPastille, tailles } from '../theme';
+import TexteContour from './TexteContour';
 
 // La pastille d'une catégorie : elle reçoit la clé (stickers, enseignes...)
-// et lit dans le thème son nom, sa couleur, son encre et sa forme.
+// et l'écrit avec le même duo de couleurs que son filtre, en plus petit.
 const Pastille = ({ categorie }) => {
-  const c = categories[categorie];
   return (
-    <Text
-      style={[
-        styles.pastille,
-        { backgroundColor: c.couleur, color: c.encre },
-        c.forme === 'rond' ? styles.rond : styles.carre,
-      ]}
-    >
-      {c.label}
-    </Text>
+    <View style={styles.pastille}>
+      <TexteContour
+        couleur={boutons[categorie].texte}
+        contour={boutons[categorie].contour}
+        taille={tailles.petit}
+        epaisseur={contourPastille}
+      >
+        {categories[categorie].label}
+      </TexteContour>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   pastille: {
+    // La pastille garde la largeur de son mot
     alignSelf: 'flex-start',
-    overflow: 'hidden',
-    paddingVertical: 4,
-    paddingHorizontal: espace.s,
-    fontFamily: polices.texteGras,
-    fontSize: tailles.petit,
-    textTransform: 'uppercase',
-  },
-  rond: {
-    borderRadius: 999,
-  },
-  carre: {
-    borderRadius: 2,
   },
 });
 

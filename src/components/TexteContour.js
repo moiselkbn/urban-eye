@@ -4,26 +4,37 @@ import { contourTexte, polices, tailles } from '../theme';
 // React Native ne sait pas cerner un texte. On dessine donc des copies du texte
 // dans la couleur du contour, décalées tout autour, puis le texte par-dessus.
 
-// Les décalages : deux cercles (6 px et 3 px) de 16 positions chacun.
-const decalages = [];
-[contourTexte, contourTexte / 2].forEach((distance) => {
-  for (let i = 0; i < 16; i++) {
-    const angle = (i / 16) * 2 * Math.PI;
-    decalages.push({ x: distance * Math.cos(angle), y: distance * Math.sin(angle) });
-  }
-});
+// Les décalages : deux cercles (l'épaisseur et sa moitié) de 16 positions chacun.
+const calculerDecalages = (epaisseur) => {
+  const decalages = [];
+  [epaisseur, epaisseur / 2].forEach((distance) => {
+    for (let i = 0; i < 16; i++) {
+      const angle = (i / 16) * 2 * Math.PI;
+      decalages.push({ x: distance * Math.cos(angle), y: distance * Math.sin(angle) });
+    }
+  });
+  return decalages;
+};
 
-const TexteContour = ({ children, couleur, contour, taille = tailles.bouton }) => {
+const TexteContour = ({ children, couleur, contour, taille = tailles.bouton, epaisseur = contourTexte }) => {
   return (
-    <View style={styles.cadre}>
-      {decalages.map((d, i) => (
+    // La marge intérieure laisse la place au contour.
+    // accessibilityLabel : le lecteur d'écran lit le mot une fois, pas ses copies.
+    <View style={{ padding: epaisseur }} accessibilityLabel={children}>
+      {calculerDecalages(epaisseur).map((d, i) => (
         <Text
           key={i}
           numberOfLines={1}
           style={[
             styles.texte,
             styles.copie,
-            { fontSize: taille, color: contour, transform: [{ translateX: d.x }, { translateY: d.y }] },
+            {
+              top: epaisseur,
+              left: epaisseur,
+              fontSize: taille,
+              color: contour,
+              transform: [{ translateX: d.x }, { translateY: d.y }],
+            },
           ]}
         >
           {children}
@@ -37,14 +48,8 @@ const TexteContour = ({ children, couleur, contour, taille = tailles.bouton }) =
 };
 
 const styles = StyleSheet.create({
-  cadre: {
-    // La place du contour autour du texte
-    padding: contourTexte,
-  },
   copie: {
     position: 'absolute',
-    top: contourTexte,
-    left: contourTexte,
   },
   texte: {
     fontFamily: polices.bouton,

@@ -118,6 +118,7 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 ### Ce que j'ai demandé à l'assistant
 
 - Appliquer ma direction artistique à partir de ma palette et de mon logo.
+- Donner aux pastilles des cartes et de la fiche le même duo de couleurs que les filtres.
 
 ### Ce que j'ai corrigé ou refusé, et pourquoi
 
