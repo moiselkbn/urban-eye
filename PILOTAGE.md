@@ -62,3 +62,4 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 ### Ce que j'ai corrigé ou refusé, et pourquoi
 
 - J'ai fait préciser ce que sont `drapeaux` et `couleur`. Pour moi, `couleur` est la couleur de la photo, à saisir à chaque nouvelle image.
+- J'ai demandé pourquoi une seule couleur par capture. Après l'explication, j'ai choisi de garder une seule couleur.

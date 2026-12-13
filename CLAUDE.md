@@ -55,7 +55,7 @@ La position est facultative : un refus donne `lat` et `lng` à `null`.
 
 | Contrainte | Règle |
 |---|---|
-| Champ en plus : `couleur` | La couleur de la photo, choisie par la personne à chaque nouvelle capture. `rouge`, `bleu`, `jaune`, `noir`, `autre`. En base, servi par l'API, affiché sur la fiche, saisi à l'envoi, refusé par le serveur hors liste |
+| Champ en plus : `couleur` | La couleur de la photo, choisie par la personne à chaque nouvelle capture, une seule par capture. `rouge`, `bleu`, `jaune`, `noir`, `autre`. En base, servi par l'API, affiché sur la fiche, saisi à l'envoi, refusé par le serveur hors liste |
 | Tri de la liste | Plus anciennes d'abord (le kit trie à l'inverse, à corriger) |
 | Cinquième catégorie : `drapeaux` | Couleur dans `theme.js`, filtre dans la grille, au moins 2 captures en base, acceptée par le serveur |
 
