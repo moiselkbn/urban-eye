@@ -89,14 +89,14 @@ export default function NouvelleCapture() {
         {permission.canAskAgain ? (
           // 2a. Le téléphone peut encore poser la question
           <Pressable onPress={demander} style={styles.bouton} accessibilityRole="button" accessibilityLabel="Autoriser l'appareil photo">
-            <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Autoriser l'appareil photo</TexteContour>
+            <Text style={styles.texteBouton}>Autoriser l'appareil photo</Text>
           </Pressable>
         ) : (
           // 2b. Refusé pour de bon : seul l'utilisateur peut revenir en arrière, dans les réglages
           <>
             <Text style={styles.message}>Vous l'avez refusé : autorisez-le dans les réglages du téléphone.</Text>
             <Pressable onPress={() => Linking.openSettings()} style={styles.bouton} accessibilityRole="button" accessibilityLabel="Ouvrir les réglages">
-              <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Ouvrir les réglages</TexteContour>
+              <Text style={styles.texteBouton}>Ouvrir les réglages</Text>
             </Pressable>
           </>
         )}
@@ -151,7 +151,7 @@ export default function NouvelleCapture() {
           <>
             <Text style={styles.message}>Position non relevée : vous avez refusé l'accès à la position.</Text>
             <Pressable onPress={() => Linking.openSettings()} style={styles.bouton} accessibilityRole="button" accessibilityLabel="Ouvrir les réglages">
-              <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Ouvrir les réglages</TexteContour>
+              <Text style={styles.texteBouton}>Ouvrir les réglages</Text>
             </Pressable>
           </>
         )}
@@ -159,7 +159,7 @@ export default function NouvelleCapture() {
           <>
             <Text style={styles.message}>Position introuvable : la localisation est-elle activée ?</Text>
             <Pressable onPress={relever} style={styles.bouton} accessibilityRole="button" accessibilityLabel="Réessayer">
-              <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Réessayer</TexteContour>
+              <Text style={styles.texteBouton}>Réessayer</Text>
             </Pressable>
           </>
         )}
@@ -218,11 +218,11 @@ export default function NouvelleCapture() {
         accessibilityRole="button"
         accessibilityLabel="Envoyer"
       >
-        <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Envoyer</TexteContour>
+        <Text style={styles.texteBouton}>Envoyer</Text>
       </Pressable>
 
       <Pressable onPress={reprendre} style={styles.bouton} accessibilityRole="button" accessibilityLabel="Reprendre la photo">
-        <TexteContour couleur={boutons.tout.texte} contour={boutons.tout.contour}>Reprendre la photo</TexteContour>
+        <Text style={styles.texteBouton}>Reprendre la photo</Text>
       </Pressable>
     </ScrollView>
   );
@@ -256,6 +256,11 @@ const styles = StyleSheet.create({
   },
   bouton: {
     alignSelf: 'center',
+  },
+  texteBouton: {
+    color: couleurs.accent,
+    fontFamily: polices.bouton,
+    fontSize: tailles.bouton,
   },
   appareil: {
     flex: 1,
