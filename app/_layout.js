@@ -1,27 +1,27 @@
 import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useFonts, VarelaRound_400Regular } from '@expo-google-fonts/varela-round';
+import { useFonts, Inter_400Regular, Inter_700Bold } from '@expo-google-fonts/inter';
 import { couleurs, polices } from '../src/theme';
 
-// L'écran de démarrage reste affiché tant que la police charge
+// L'écran de démarrage reste affiché tant que les polices chargent
 SplashScreen.preventAutoHideAsync();
 
 // Le cadre de tous les écrans : une pile (Stack).
 // screenOptions règle la barre de navigation de TOUS les écrans,
 // avec les valeurs de theme.js : aucune couleur en dur ici non plus.
 export default function Layout() {
-  // La police : son nom ici est celui que theme.js utilise
-  const [policesChargees, erreurPolices] = useFonts({ VarelaRound_400Regular });
+  // Les polices : leurs noms ici sont ceux que theme.js utilise
+  const [policesChargees, erreurPolices] = useFonts({ Inter_400Regular, Inter_700Bold });
 
-  // Police prête (ou impossible à charger) : on retire l'écran de démarrage
+  // Polices prêtes (ou impossibles à charger) : on retire l'écran de démarrage
   useEffect(() => {
     if (policesChargees || erreurPolices) {
       SplashScreen.hideAsync();
     }
   }, [policesChargees, erreurPolices]);
 
-  // Rien à l'écran tant que la police n'est pas là
+  // Rien à l'écran tant que les polices ne sont pas là
   if (!policesChargees && !erreurPolices) {
     return null;
   }

@@ -57,16 +57,14 @@ export const categories = {
 
 // ==========================================
 // LES POLICES
-// Varela Round (Google Font) partout, chargée dans app/_layout.js.
+// Inter (Google Font) partout, chargée dans app/_layout.js.
 // Les catégories gardent Arial Rounded MT Bold, fournie par l'iPhone.
 // ==========================================
-const varela = 'VarelaRound_400Regular'; // le nom passé à useFonts()
-
 export const polices = {
-  titre: varela,
-  texte: varela,
-  texteGras: varela, // Varela Round n'a qu'une graisse
-  bouton: varela,
+  titre: 'Inter_700Bold', // les noms passés à useFonts()
+  texte: 'Inter_400Regular',
+  texteGras: 'Inter_700Bold',
+  bouton: 'Inter_700Bold',
   categorie: 'Arial Rounded MT Bold',
 };
 
