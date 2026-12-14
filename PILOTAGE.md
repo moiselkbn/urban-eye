@@ -124,6 +124,7 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Mettre la carte en ligne (exercice 5). J'ai choisi GitHub Pages à la place de l'espace du cours, que je n'ai pas.
 - Mettre mon dessin en icône et en écran de démarrage (AMM 20, exercice 4). L'effet ne se verra qu'après un build.
 - Inverser les deux couleurs de l'icône et mettre le fond en blanc.
+- Inverser aussi les couleurs du logo dans l'application.
 - Écrire l'envoi réel d'une capture (photo dans le stockage Supabase, ligne dans la table). Testé sur mon iPhone : la capture est arrivée dans la base, avec sa photo et sa position.
 
 ### Ce que j'ai corrigé ou refusé, et pourquoi
