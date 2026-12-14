@@ -1,0 +1,56 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+
+# .env contient la clé : il n entre jamais dans le dépôt
+
+# les identifiants du serveur
+serveur/api/identifiants.php
+
+# la clé d'écriture remise au professeur par Teams
+cle.txt
+
+# les kits du cours, gardés en local
+legacy/
+
+# mes images à envoyer dans Supabase : elles ne vont pas dans le dépôt
+image *.png
+mes-photos/

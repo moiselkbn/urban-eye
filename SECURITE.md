@@ -18,3 +18,7 @@ Un point est coché (`[x]`) seulement quand sa preuve est écrite à côté.
 | 8 | Le dossier des photos n'exécute rien | [x] | Les photos sont dans un bucket Supabase Storage (stockage de fichiers, sans PHP). `curl -I` sur une image : `HTTP/2 200`, `content-type: image/jpeg` |
 | 9 | Une erreur en ligne ne montre ni message de la base, ni chemin de fichier | [ ] | Non tenu : Supabase renvoie le message de la base, par exemple `invalid input syntax for type bigint: "abc"`. Aucun chemin de fichier |
 | 10 | Tout passe en https | [x] | Adresses en `https` (`REMISE.md`). Une demande en `http` répond `301` vers `https` |
+
+## Limite connue
+
+La clé d'écriture est écrite dans l'application installée : `.easignore` envoie `.env` à la machine de build d'Expo (jamais à GitHub). Quelqu'un qui démonte l'application peut la lire. Les règles de la base contrôlent ce qui entre, même avec la bonne clé.
