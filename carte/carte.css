@@ -1,10 +1,20 @@
 /* Urban Eye : la carte. Les couleurs viennent de src/theme.js de l'application. */
 :root {
-    --fond: #F4F1EA;
+    /* Ma palette, la même que dans src/theme.js */
+    --brown: #423534;
+    --sapin: #39573D;
+    --fluo: #B9FC00;
+    --blue: #229EE5;
+    --light-blue: #B6D4ED;
+    --red: #F83531;
+    --pink: #FFADDB;
+    --ivory: #F8F1EB;
+
+    --fond: var(--ivory);
     --surface: #FFFFFF;
-    --texte: #111216;
-    --texte-doux: #6B6B6B;
-    --accent: #FF4F1F;
+    --texte: var(--brown);
+    --texte-doux: var(--brown);
+    --accent: var(--sapin);
 }
 
 * {
@@ -23,10 +33,14 @@ body {
     border-bottom: 4px solid var(--accent);
 }
 
+/* Le logo à la place du titre : 42 px de haut, comme dans l'application */
 .entete__titre {
     margin: 0;
-    font-size: 1.75rem;
-    letter-spacing: -0.02em;
+}
+
+.entete__logo {
+    display: block;
+    height: 42px;
 }
 
 .entete__sous-titre {
@@ -79,12 +93,42 @@ body {
     color: var(--texte-doux);
 }
 
-/* La pastille de la catégorie, comme dans l'application */
+/* La pastille de la catégorie, comme dans l'application : un texte cerné, en duo */
 .pastille {
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    background: var(--couleur, var(--fond));
-    color: var(--texte);
-    font-size: 0.75rem;
-    font-weight: 700;
+    padding: 3px;
+    font-family: "Arial Rounded MT Bold", system-ui, sans-serif;
+    font-size: 0.95rem;
+    color: var(--couleur, var(--texte));
+    /* Le trait est à cheval sur le bord des lettres : 6 px en donnent 3 autour */
+    -webkit-text-stroke: 6px var(--contour, transparent);
+    paint-order: stroke fill;
+}
+
+/* Le duo de chaque catégorie : le texte, puis son contour (comme « boutons » dans theme.js) */
+.repere--stickers, .pastille--stickers { --couleur: var(--red); --contour: var(--pink); }
+.repere--enseignes, .pastille--enseignes { --couleur: var(--pink); --contour: var(--blue); }
+.repere--graff, .pastille--graff { --couleur: var(--pink); --contour: var(--brown); }
+.repere--wtf, .pastille--wtf { --couleur: var(--fluo); --contour: var(--red); }
+.repere--drapeaux, .pastille--drapeaux { --couleur: var(--light-blue); --contour: var(--sapin); }
+
+/* Le fond de carte en gris : le filtre touche les tuiles, pas les repères ni les bulles */
+.leaflet-tile-pane {
+    filter: grayscale(1) contrast(1.05) brightness(1.03);
+}
+
+/* Les repères : les deux couleurs de la catégorie. Rond ou carré :
+   on ne compte pas sur la couleur seule pour les distinguer */
+.repere {
+    background: var(--couleur, var(--accent));
+    border: 5px solid var(--contour, var(--texte));
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+
+.repere--enseignes, .repere--wtf { border-radius: 4px; }
+
+/* Au clavier (Tab), on voit quel repère a le focus */
+.repere:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }

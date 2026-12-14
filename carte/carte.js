@@ -50,6 +50,12 @@ const traduire = (capture) => ({
     date: capture.prise_le.split('-').reverse().join('/'),
 });
 
+// Le repère d'une catégorie : un div que carte.css dessine (couleurs, forme)
+const icone = (categorie) => L.divIcon({
+    className: `repere repere--${echapper(categorie)}`,
+    iconSize: [28, 28],
+});
+
 // 5. Lire les captures, puis placer un repère pour chacune
 const afficher = async () => {
     message.textContent = 'Chargement des captures...';
@@ -72,7 +78,7 @@ const afficher = async () => {
 
         // title : le nom du repère, lu au survol et par un lecteur d'écran
         const reperes = placees.map((capture) =>
-            L.marker([capture.lat, capture.lng], { title: capture.titre })
+            L.marker([capture.lat, capture.lng], { icon: icone(capture.categorie), title: capture.titre })
                 .bindPopup(bulle(capture)));
 
         // Un groupe : on l'ajoute à la carte, puis la carte se cadre pour les montrer tous
