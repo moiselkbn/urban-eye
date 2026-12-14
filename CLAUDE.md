@@ -33,7 +33,7 @@ Supabase (choix de Moïse, 13/12/2026), voie « Supabase » des séances NT 16, 
 - Une capture : la même adresse avec `&id=eq.<id>`
 - Ajouter une capture : `POST` sur la même adresse, avec l'en-tête `x-cle` (règle : `supabase/cle-ecriture.sql`)
 - La photo d'une capture envoyée va dans le bucket `photos`, avec la même clé (règle : `supabase/envoi.sql`)
-- Carte web : à compléter
+- Carte web : `https://moiselkbn.github.io/urban-eye/` (GitHub Pages, publiée à chaque push qui modifie `carte/` : `.github/workflows/carte.yml`)
 
 ## Contrat de données
 

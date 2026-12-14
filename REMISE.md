@@ -11,7 +11,7 @@ Un identifiant qui n'existe pas renvoie une liste vide (voie Supabase de la séa
 Ajout d'une capture : `POST` sur `/rest/v1/captures` avec l'en-tête `x-cle` (clé remise sur Teams).
 
 ## Carte web
-Adresse : pas encore réalisée
+Adresse : https://moiselkbn.github.io/urban-eye/
 
 ## Build
 Android (test interne Google Play) ou iPhone (TestFlight) : pas encore réalisé
