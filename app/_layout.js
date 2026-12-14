@@ -11,6 +11,7 @@ export default function Layout() {
         headerStyle: { backgroundColor: couleurs.fond },
         headerTintColor: couleurs.texte,
         headerTitleStyle: { fontFamily: polices.titre },
+        headerBackTitleStyle: { fontFamily: polices.texte },
         headerShadowVisible: false,
         headerBackTitle: 'Captures',
       }}

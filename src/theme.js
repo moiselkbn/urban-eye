@@ -56,15 +56,16 @@ export const categories = {
 };
 
 // ==========================================
-// LES POLICES (exercice 5)
-// Vides pour l'instant : le téléphone utilise sa police système.
-// À l'exercice 5, le nom exact de chaque police, tel que useFonts() la charge.
+// LES POLICES
+// Arial Rounded MT Bold partout. L'iPhone la fournit : rien à charger.
 // ==========================================
+const arrondie = 'Arial Rounded MT Bold';
+
 export const polices = {
-  titre: undefined,
-  texte: undefined,
-  texteGras: undefined,
-  bouton: 'Arial Rounded MT Bold', // fournie par l'iPhone
+  titre: arrondie,
+  texte: arrondie,
+  texteGras: arrondie,
+  bouton: arrondie,
 };
 
 // ==========================================
