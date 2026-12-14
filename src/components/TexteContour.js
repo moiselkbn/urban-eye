@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
   },
   texte: {
-    fontFamily: polices.bouton,
+    fontFamily: polices.categorie,
   },
 });
 

@@ -128,6 +128,7 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Préparer le build (AMM 21, exercice 1) : identifiants de la classe dans `app.json` et nouveau `eas.json`. Aucun build lancé.
 - Créer `.easignore` pour que le build reçoive `.env` (exercice 2). Vérifié avec `eas build:inspect` : `.env` part, `cle.txt` et mes photos ne partent pas.
 - Mettre Arial Rounded MT Bold sur tous les textes, pas seulement les boutons.
+- Corriger : Arial Rounded seulement pour les catégories, Varela Round ailleurs, chargée avec `useFonts()` comme dans la séance AMM 20.
 - Écrire l'envoi réel d'une capture (photo dans le stockage Supabase, ligne dans la table). Testé sur mon iPhone : la capture est arrivée dans la base, avec sa photo et sa position.
 
 ### Ce que j'ai corrigé ou refusé, et pourquoi
