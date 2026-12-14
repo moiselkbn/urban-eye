@@ -1,0 +1,31 @@
+# Publie le dossier carte/ sur GitHub Pages, à chaque push sur main qui le modifie.
+name: Carte web
+
+on:
+  push:
+    branches: [main]
+    paths: ['carte/**', '.github/workflows/carte.yml']
+  # Permet aussi de relancer la publication à la main, depuis l'onglet Actions
+  workflow_dispatch:
+
+# Le strict nécessaire pour publier : lire le dépôt, écrire sur Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      # Seul le dossier carte/ est publié : rien d'autre du dépôt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: carte
+      - id: publication
+        uses: actions/deploy-pages@v4
