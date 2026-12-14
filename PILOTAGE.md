@@ -123,6 +123,7 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Commencer la carte web à partir du kit du cours (NT 19, exercice 1 : la carte de Bruxelles ; exercice 2 : un repère par capture d'exemple ; exercice 3 : mes captures lues sur Supabase ; exercice 4 : ma direction artistique).
 - Mettre la carte en ligne (exercice 5). J'ai choisi GitHub Pages à la place de l'espace du cours, que je n'ai pas.
 - Mettre mon dessin en icône et en écran de démarrage (AMM 20, exercice 4). L'effet ne se verra qu'après un build.
+- Inverser les deux couleurs de l'icône et mettre le fond en blanc.
 - Écrire l'envoi réel d'une capture (photo dans le stockage Supabase, ligne dans la table). Testé sur mon iPhone : la capture est arrivée dans la base, avec sa photo et sa position.
 
 ### Ce que j'ai corrigé ou refusé, et pourquoi
