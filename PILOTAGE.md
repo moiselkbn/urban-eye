@@ -130,6 +130,7 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Mettre Arial Rounded MT Bold sur tous les textes, pas seulement les boutons.
 - Corriger : Arial Rounded seulement pour les catégories, Varela Round ailleurs, chargée avec `useFonts()` comme dans la séance AMM 20.
 - Remplacer Varela Round par Inter (Google Font), chargée de la même façon. Vérifié sur mon iPhone dans Expo Go.
+- Message du professeur : quota de builds iOS épuisé, il lance les builds depuis son Mac. Sa liste vérifiée sur une copie neuve depuis GitHub : `export` iOS sans erreur, `expo-doctor` 20/20, identifiants, `eas.json` et `.easignore` présents.
 - Écrire l'envoi réel d'une capture (photo dans le stockage Supabase, ligne dans la table). Testé sur mon iPhone : la capture est arrivée dans la base, avec sa photo et sa position.
 
 ### Ce que j'ai corrigé ou refusé, et pourquoi
